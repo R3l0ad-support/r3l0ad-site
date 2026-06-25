@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R3l0ading the Matrix… — a peer support group</title>
+<meta name="description" content="A confidential, non-judgemental peer support group for people struggling with involuntary celibacy, loneliness, and isolation. A place to be heard and to move forward.">
+<meta name="author" content="R3l0ad">
+<meta property="og:title" content="R3l0ading the Matrix… — a peer support group">
+<meta property="og:description" content="A confidential, non-judgemental peer support group for people struggling with loneliness, isolation, and involuntary celibacy.">
+<meta property="og:type" content="website">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+:root {
+  --bg: #FFFFFF;
+  --fg: #1A1A1A;
+  --muted: #6B6B6B;
+  --subtle: #999999;
+  --accent: #5A9181;
+  --border: #E0DDD8;
+}
+html, body {
+  font-family: 'SF Mono', SFMono-Regular, ui-monospace, monospace;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* TEXT NAV */
+.text-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  height: 64px;
+  background: transparent;
+}
+
+.tab-link {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  cursor: pointer;
+  position: relative;
+  transition: font-style 0.2s;
+  user-select: none;
+}
+
+.tab-link:hover { font-style: italic; }
+.tab-link.active { font-style: italic; color: var(--fg); }
+
+/* CONTENT */
+.content-area {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.page {
+  display: none;
+  min-height: calc(100vh - 64px);
+  padding: 72px 64px 80px;
+}
+.page.active { display: block; }
+
+/* HOME / HERO */
+.me-grid { display: grid; grid-template-columns: 2fr 5fr; gap: 48px; max-width: 900px; margin-top: 32px; }
+.me-label-col { display: flex; flex-direction: column; align-items: flex-end; padding-top: 8px; }
+.section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); writing-mode: vertical-rl; transform: rotate(180deg); }
+.hero-name { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1; margin-bottom: 40px; }
+.me-bio { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 520px; margin-bottom: 28px; padding-left: 24px; }
+.me-bio strong { color: var(--fg); font-weight: 700; }
+.contact-row { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
+.contact-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); }
+.contact-email { font-size: 13px; font-weight: 700; color: var(--fg); }
+.contact-email:hover { color: #B84040; font-style: italic; }
+.contact-btn { font-family: inherit; font-size: 13px; font-weight: 700; color: var(--fg); background: none; border: none; cursor: pointer; padding: 0; }
+.contact-btn:hover { color: #B84040; font-style: italic; }
+.me-list { list-style: none; max-width: 520px; margin-bottom: 28px; padding-left: 24px; }
+.me-list li { font-size: 13px; color: var(--muted); line-height: 1.7; padding-left: 18px; position: relative; margin-bottom: 8px; }
+.me-list li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+.me-note { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #B84040; padding-left: 24px; margin-bottom: 16px; }
+.redpill { color: #C0392B; font-weight: 700; }
+.bluepill { color: #2E6FB8; font-weight: 700; }
+.matrix { color: #16A34A; font-weight: 700; }
+
+/* page fade-in on load */
+@keyframes pageFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.content-area { animation: pageFade 0.7s ease both; }
+
+/* floating chat bubble */
+.chat-bubble {
+  position: fixed; bottom: 26px; right: 26px; z-index: 150;
+  background: var(--fg); color: var(--bg);
+  font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 14px 22px; border: none; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  animation: pageFade 0.9s ease both;
+  transition: background 0.2s, transform 0.2s;
+}
+.chat-bubble:hover { background: #16A34A; transform: translateY(-2px); }
+@media (max-width: 640px) { .chat-bubble { bottom: 18px; right: 18px; font-size: 11px; padding: 12px 18px; } }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 200; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--bg); border: 1px solid var(--border); padding: 36px 40px; max-width: 480px; width: 90%; position: relative; }
+.modal-title { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); margin-bottom: 12px; }
+.modal-note { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+.modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-family: inherit; font-size: 18px; cursor: pointer; color: var(--subtle); line-height: 1; }
+.modal-close:hover { color: var(--fg); }
+.form-field { margin-bottom: 16px; }
+.form-field label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); margin-bottom: 6px; }
+.form-field input, .form-field textarea { width: 100%; font-family: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--border); padding: 8px 10px; outline: none; resize: vertical; }
+.form-field input:focus, .form-field textarea:focus { border-color: var(--muted); }
+.form-field textarea { min-height: 100px; }
+.form-submit { font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--fg); color: var(--bg); border: none; padding: 10px 20px; cursor: pointer; margin-top: 8px; }
+.form-submit:hover { background: #B84040; }
+
+/* INDEX / LISTS */
+.research-header { padding-left: 15%; margin-bottom: 48px; }
+.research-title { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+.research-desc { font-size: 13px; color: var(--muted); max-width: 520px; margin-top: 24px; padding-left: 24px; line-height: 1.7; }
+.research-index { margin-top: 8px; max-width: 900px; }
+.index-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--border); }
+.index-row:last-child { border-bottom: 1px solid var(--border); }
+.index-row-cat { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); padding-top: 2px; }
+.index-row-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+.index-row-desc { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.7; }
+.index-row-desc a { color: var(--accent); font-weight: 700; }
+.index-row-desc a:hover { color: #B84040; font-style: italic; }
+
+/* RESOURCES */
+.res-grid { display: grid; grid-template-columns: 1fr; gap: 0; max-width: 760px; margin-top: 8px; }
+.res-row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--border); }
+.res-row:last-child { border-bottom: 1px solid var(--border); }
+.res-name { font-size: 14px; font-weight: 700; }
+.res-desc { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.res-num { font-size: 15px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.callout { max-width: 760px; border-left: 3px solid #B84040; padding: 14px 20px; margin-bottom: 40px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.callout strong { color: var(--fg); }
+
+.acknowledgement { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; font-size: 10px; color: var(--subtle); line-height: 1.6; padding: 10px 64px; }
+.acknowledgement a { color: var(--subtle); }
+.acknowledgement a:hover { color: #B84040; font-style: italic; }
+
+@media (max-width: 640px) {
+  .text-nav { gap: 28px; height: 56px; }
+  .content-area { top: 56px; }
+  .page { padding: 56px 20px 120px; }
+  .acknowledgement { padding: 10px 20px; background: var(--bg); }
+  .me-grid { grid-template-columns: 1fr; gap: 24px; }
+  .me-label-col { display: none; }
+  .research-header { padding-left: 0; }
+  .me-bio, .research-desc { padding-left: 0; }
+  .index-row, .res-row { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="text-nav" id="textNav">
+    <div class="tab-link" onclick="switchTab('welcome')" data-tab="welcome">Welcome</div>
+    <div class="tab-link" onclick="switchTab('group')" data-tab="group">The Group</div>
+    <div class="tab-link" onclick="switchTab('resources')" data-tab="resources">Get Help Now</div>
+</nav>
+
+<div class="content-area" id="contentArea">
+
+  <!-- WELCOME -->
+  <div class="page" id="page-welcome">
+    <div class="me-grid">
+      <div class="me-label-col">
+        <span class="section-label">A peer support space</span>
+      </div>
+      <div>
+        <h1 class="hero-name">R3l0ading the <span class="matrix">Matrix</span>...</h1>
+        <div class="me-bio">
+          <strong>R3l0ad</strong> is a non-judgemental social and peer support group for
+          any blackpilled people, or self-proclaimed incels.
+        </div>
+        <div class="me-bio">
+          Our online support group is a space for involuntarily celibate people to have a chat and talk
+          things through. These topics might include the following:
+        </div>
+        <ul class="me-list">
+          <li>Loneliness</li>
+          <li>Dating and romance</li>
+          <li>Physical attractiveness and self-image</li>
+          <li>Dealing with rejection</li>
+          <li>Gender</li>
+          <li>Science</li>
+          <li>Finding resources to seek further psychological support beyond this group</li>
+        </ul>
+
+        <div class="me-note">We will challenge you&hellip;</div>
+        <ul class="me-list">
+          <li>Members of our team lead discussions on whatever topics you want to chat about, in a
+            non-judgemental, welcoming, and open way.</li>
+          <li>We are not incels, and we don't agree with <em>some</em> of the ideas expressed in
+            redpill spaces (some, not all).</li>
+          <li>Despite those ideological differences, we believe that's exactly what makes our
+            conversations with you even more valuable.</li>
+          <li>The goal here is to learn from both sides. How can the <span class="redpill">Redpill</span> and <span class="bluepill">Bluepill</span> come together to help each other?</li>
+        </ul>
+        <div class="me-note">WE ARE NOT PSYCHOLOGISTS OR COUNCELLORS! This is a peer-led initiative.</div>
+
+        <div class="me-bio">
+          What we won't do is tolerate hate, or talk that frames other people as the enemy &mdash;
+          but you are welcome exactly as you are. Showing up is the hard part, and you can do it
+          anonymously. There's nothing to fix about you before you're allowed in.
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Reach out</span>
+          <a class="contact-btn" href="https://sydney.au1.qualtrics.com/jfe/form/SV_6ncZgfxyJauaKma" target="_blank" rel="noopener">Send a message</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">In crisis?</span>
+          <span class="contact-email" style="cursor:pointer" onclick="switchTab('resources')">Get help now &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE GROUP -->
+  <div class="page" id="page-group">
+    <div class="research-header">
+      <h2 class="research-title">The Group</h2>
+      <p class="research-desc">How we meet, what to expect, and the ground rules that keep this a safe place to be honest.</p>
+    </div>
+    <div class="research-index">
+      <div class="index-row">
+        <span class="index-row-cat">What it is</span>
+        <div>
+          <div class="index-row-title">Weekly peer support meetings</div>
+          <div class="index-row-desc">A facilitated, ~1 hour chat. You can talk or just listen. Cameras and real names optional. No one is put on the spot.</div>
+        </div>
+      </div>
+      <div class="index-row">
+        <span class="index-row-cat">When</span>
+        <div>
+          <div class="index-row-title">Thursdays, 7:00–8:00pm (AEST)</div>
+          <div class="index-row-desc">Online via video call. A new joining link is sent for each session after you get in touch.</div>
+        </div>
+      </div>
+      <div class="index-row">
+        <span class="index-row-cat">Cost</span>
+        <div>
+          <div class="index-row-title">Free</div>
+          <div class="index-row-desc">Run by volunteers. We are peers, not clinicians — for mental-health treatment and psychological support, see the "Get Help Now" tab.</div>
+        </div>
+      </div>
+      <div class="index-row">
+        <span class="index-row-cat">If hate shows up</span>
+        <div>
+          <div class="index-row-title">We move toward people, not against them</div>
+          <div class="index-row-desc">
+            A lot of us arrived carrying anger we picked up online. That's allowed to be named —
+            and then we gently challenge it together, because resentment is a cage. Repeated,
+            unwilling-to-budge hostility means a quiet exit from the group.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="page" id="page-resources">
+    <div class="research-header">
+      <h2 class="research-title">Get Help Now</h2>
+      <p class="research-desc">If you're in danger of hurting yourself or someone else, please reach out right now. These services are free, confidential, and staffed by people who want to help.</p>
+    </div>
+    <div class="callout">
+      <strong>If your life is at immediate risk, call 000 (Australia) or your local emergency number.</strong>
+      You deserve help, and reaching out is a sign of strength, not weakness.
+    </div>
+    <div class="res-grid">
+      <div class="res-row">
+        <div>
+          <div class="res-name">Lifeline</div>
+          <div class="res-desc">24/7 crisis support and suicide prevention. Call or text any time.</div>
+        </div>
+        <div class="res-num">13 11 14</div>
+      </div>
+      <div class="res-row">
+        <div>
+          <div class="res-name">Beyond Blue</div>
+          <div class="res-desc">Support for anxiety, depression, and feeling low. Phone and webchat, 24/7.</div>
+        </div>
+        <div class="res-num">1300 22 4636</div>
+      </div>
+      <div class="res-row">
+        <div>
+          <div class="res-name">MensLine Australia</div>
+          <div class="res-desc">Telephone and online counselling for men dealing with loneliness, relationships, and emotional health. 24/7.</div>
+        </div>
+        <div class="res-num">1300 78 99 78</div>
+      </div>
+      <div class="res-row">
+        <div>
+          <div class="res-name">13YARN</div>
+          <div class="res-desc">Crisis support line for Aboriginal &amp; Torres Strait Islander people, run by First Nations crisis supporters. 24/7.</div>
+        </div>
+        <div class="res-num">13 92 76</div>
+      </div>
+      <div class="res-row">
+        <div>
+          <div class="res-name">Your GP</div>
+          <div class="res-desc">A doctor can connect you to a Mental Health Treatment Plan and subsidised sessions with a psychologist. A good, low-pressure first step.</div>
+        </div>
+        <div class="res-num">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FLOATING CHAT BUBBLE -->
+<a class="chat-bubble" href="https://sydney.au1.qualtrics.com/jfe/form/SV_6ncZgfxyJauaKma" target="_blank" rel="noopener">Come have a chat &rarr;</a>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" onclick="document.getElementById('contactModal').classList.remove('open')" aria-label="Close">&times;</button>
+    <div class="modal-title" id="modalTitle">Reach out</div>
+    <div class="modal-note">
+      Tell us as much or as little as you like — even just "hi." You don't have to use your real
+      name. We'll reply with a joining link and answer any questions. This opens your email app;
+      nothing is sent until you press send.
+    </div>
+    <form id="contactForm">
+      <div class="form-field">
+        <label for="cf-name">Name or nickname</label>
+        <input type="text" id="cf-name" name="name" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label for="cf-email">Email to reach you (optional)</label>
+        <input type="email" id="cf-email" name="email" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" name="message"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+var current = null;
+
+function switchTab(tab) {
+  if (current === tab) return;
+  document.querySelectorAll('.tab-link').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('contentArea').scrollTop = 0;
+  var el = document.querySelector('[data-tab="' + tab + '"]');
+  if (el) el.classList.add('active');
+  var page = document.getElementById('page-' + tab);
+  if (page) page.classList.add('active');
+  current = tab;
+}
+
+// Open on the Welcome tab
+switchTab('welcome');
+
+// Contact form -> mailto (no backend; honest fallback)
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var name = encodeURIComponent(document.getElementById('cf-name').value || 'Someone');
+  var body = encodeURIComponent(document.getElementById('cf-msg').value || '');
+  var to = 'neo@r3l0ad.com';
+  window.location.href = 'mailto:' + to + '?subject=Reaching%20out%20%E2%80%94%20' + name + '&body=' + body;
+});
+</script>
+
+</body>
+</html>
