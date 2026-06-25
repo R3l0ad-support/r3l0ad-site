@@ -85,7 +85,7 @@ a { color: inherit; text-decoration: none; }
 .me-grid { display: grid; grid-template-columns: 2fr 5fr; gap: 48px; max-width: 900px; margin-top: 32px; }
 .me-label-col { display: flex; flex-direction: column; align-items: flex-end; padding-top: 8px; }
 .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); writing-mode: vertical-rl; transform: rotate(180deg); }
-.hero-name { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1; margin-bottom: 40px; }
+.hero-name { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.15; padding-bottom: 0.12em; margin-bottom: 32px; }
 .me-bio { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 520px; margin-bottom: 28px; padding-left: 24px; }
 .me-bio strong { color: var(--fg); font-weight: 700; }
 .contact-row { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
@@ -112,8 +112,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* page fade-in on load */
-@keyframes pageFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.content-area { animation: pageFade 0.7s ease both; }
+@keyframes pageFade { from { opacity: 0; } to { opacity: 1; } }
+.content-area { animation: pageFade 1.6s ease both; }
 
 /* floating chat bubble */
 .chat-bubble {
